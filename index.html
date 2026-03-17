@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Média</title>
+  <style>
+    /* Um pouco de estilo para deixar a tela mais amigável */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      padding-top: 50px;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 100%;
+      max-width: 400px;
+    }
+    input {
+      padding: 10px;
+      width: calc(100% - 24px);
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007bff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      background: #eee;
+      margin: 5px 0;
+      padding: 5px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Média do Aluno</h2>
+    
+    <input type="number" id="nota" placeholder="Digite a nota (0-10)" min="0" max="10" step="0.1">
+    
+    <button onclick="adicionarNota()">Adicionar Nota</button>
+    <button onclick="calcularMedia()">Calcular Média</button>
+
+    <h3>Notas Adicionadas:</h3>
+    <ul id="listaNotas"></ul>
+
+    <h3 id="resultadoMedia"></h3>
+  </div>
+
+  <script>
+    // Toda a lógica do JavaScript fica aqui dentro da tag <script>
+    let notas = [];
+
+    function adicionarNota() {
+      let inputElement = document.getElementById("nota");
+      let valor = parseFloat(inputElement.value);
+
+      if (isNaN(valor) || valor < 0 || valor > 10) {
+        alert("Por favor, insira uma nota válida entre 0 e 10.");
+        return;
+      }
+
+      if (notas.length >= 5) {
+        alert("Você já adicionou o limite de 5 notas.");
+        return;
+      }
+
+      notas.push(valor);
+      atualizarLista();
+      
+      inputElement.value = ""; 
+      inputElement.focus();
+    }
+
+    function atualizarLista() {
+      let listaElement = document.getElementById("listaNotas");
+      listaElement.innerHTML = ""; 
+
+      for (let i = 0; i < notas.length; i++) {
+        listaElement.innerHTML += `<li>Nota ${i + 1}: ${notas[i].toFixed(1)}</li>`;
+      }
+    }
+
+    function calcularMedia() {
+      if (notas.length === 0) {
+        alert("Adicione pelo menos uma nota para calcular a média.");
+        return;
+      }
+
+      let soma = notas.reduce((acc, nota) => acc + nota, 0);
+      let media = soma / notas.length;
+
+      document.getElementById("resultadoMedia").innerHTML = `A média final é: <strong>${media.toFixed(2)}</strong>`;
+    }
+  </script>
+
+</body>
+</html>
